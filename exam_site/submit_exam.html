@@ -1,0 +1,35 @@
+<?php
+include("db.html"); // make sure db.html is in the same folder
+session_start();
+
+// now $conn exists and you can use it
+?>
+
+<?php
+session_start();
+include "db.html";
+
+if (!isset($_SESSION['student_id'])) {
+    header("Location: login.html");
+    exit();
+}
+
+$student_id = $_SESSION['student_id'];
+
+$questions = mysqli_query($conn, "SELECT * FROM questions");
+$score = 0;
+
+while ($q = mysqli_fetch_assoc($questions)) {
+    $qid = $q['id'];
+    $correct = $q['correct_answer'];
+
+    if (isset($_POST["q$qid"]) && $_POST["q$qid"] == $correct) {
+        $score++;
+    }
+}
+
+mysqli_query($conn, "INSERT INTO results (student_id, score) VALUES ('$student_id', '$score')");
+
+header("Location: result.html");
+exit();
+?>

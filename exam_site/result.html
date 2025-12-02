@@ -1,0 +1,33 @@
+<?php
+session_start();
+include "db.html";
+
+if (!isset($_SESSION['student_id'])) {
+    header("Location: login.html");
+    exit();
+}
+
+$id = $_SESSION['student_id'];
+
+$res = mysqli_query($conn, 
+"SELECT * FROM results WHERE student_id='$id' ORDER BY id DESC LIMIT 1");
+
+$row = mysqli_fetch_assoc($res);
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Result</title>
+<link rel="stylesheet" href="result.css">
+</head>
+<body class='bg-img'>
+
+<div>
+<h2>Result for <?php echo $_SESSION['student_name']; ?></h2>
+<p>Score: <b><?php echo $row['score']; ?></b></p>
+
+<button><a href="logout.html">Logout</a></button>
+</div>
+</body>
+</html>
